@@ -18,6 +18,7 @@ export default function App() {
 
       <main className="hero">
         <section className="intro">
+          <img className="event-logo" src="/logo.png" alt="BTX'27 logo" />
           <h1>BioTechellence'27</h1>
           <p className="location">
             <PinIcon />
