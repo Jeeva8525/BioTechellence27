@@ -38,4 +38,8 @@ if (fs.existsSync(distDir)) {
   app.get('*', (req, res) => res.sendFile(path.join(distDir, 'index.html')))
 }
 
-app.listen(port, () => console.log(`Server running on port ${port}`))
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`Server running on port ${port}`))
+}
+
+export default app

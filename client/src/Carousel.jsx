@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import images from 'virtual:intro-images'
 
 function Chevron({ direction }) {
   return (
@@ -9,16 +10,8 @@ function Chevron({ direction }) {
 }
 
 export default function Carousel() {
-  const [images, setImages] = useState([])
   const [index, setIndex] = useState(0)
   const count = images.length
-
-  useEffect(() => {
-    fetch('/api/intro-images')
-      .then((res) => res.json())
-      .then(setImages)
-      .catch(() => setImages([]))
-  }, [])
 
   useEffect(() => {
     if (count < 2) return
